@@ -32,10 +32,14 @@ trained with five optimizers. The SVM, the optimizers and the metrics are implem
 ## Method
 1. **Split:** 60% train (1200), 20% validation (400), 20% test (400)
 2. **Preprocessing:** standardization (fit on train only), bias column, one-hot labels
-3. **Model:** linear multi-class SVM, one score per class, prediction = class with the highest score
+3. **Model:** linear multi-class SVM (**no kernel**, i.e. linear kernel), one score per class, prediction = class with the highest score
 4. **Loss:** multi-class hinge loss `max(0, score_wrong − score_right + 1)` + L2 regularization (λ = 0.001)
 5. **Training:** Batch GD, SGD, Mini-Batch GD, RMSProp and Adam. Train and validation loss are tracked every epoch
 6. **Metrics (test set):** Accuracy, macro Precision, Recall and F1, confusion matrix
+
+## Why a linear SVM (no kernel)?
+- The five optimizers train the weights `W` directly with the gradient of the hinge loss. A kernel SVM has no direct `W`; it is solved in a different way (the dual problem), so it does not fit this approach.
+- The data is close to linear (the price range depends mostly on RAM), so a straight decision boundary is enough.
 
 ## Results
 
