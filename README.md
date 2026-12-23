@@ -71,7 +71,7 @@ are implemented **from scratch with NumPy**.
 | **0.01** | 7.07 | 0.958 | **0.920** |
 | 0.02 | 5.00 | 0.958 | 0.903 |
 | 0.05 | 3.16 | 0.988 | 0.840 |
-| 0.1 | 2.24 | 1.000 | 0.763 |
+| 0.1 | 2.24 | 1.000 | 0.770 |
 
 A bigger gamma (smaller σ) makes the boundary more complex: train accuracy goes up to 100% but validation accuracy drops (overfitting).
 
